@@ -2,121 +2,163 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogCarousel from '../components/BlogCarousel.astro';
 import { posts } from '../lib/posts';
+
+const voiceItems = [
+  {
+    title: 'Las grietas de la vocación...',
+    excerpt:
+      'Durante mi práctica hubo momentos en los que sentí que la imagen que tenía de mí como futura educadora comenzó a derrumbarse...',
+  },
+  {
+    title: 'Sostener sin soltarse a una misma...',
+    excerpt:
+      'La educación no termina al finalizar la jornada, porque las experiencias permanecen emocionalmente...',
+  },
+  {
+    title: 'Máscaras que se caen...',
+    excerpt:
+      'Entendí que educar implica aceptar que no siempre podremos resolver todo de inmediato...',
+  },
+];
 ---
 
 <BaseLayout title="Inicio">
-  <!-- LAYER 1: Fixed background -->
   <div class="parallax-bg" aria-hidden="true"></div>
 
-  <!-- LAYER 2: Trayrecytoria (slow parallax) -->
   <div class="trayrecytoria" id="trayrecytoria" aria-hidden="true">
     <img src="/assets/img/home/trayrecytoria.svg" alt="" class="tray-svg" />
   </div>
 
-  <!-- LAYER 3: Content -->
   <main class="main-content" id="main-content">
+    <section class="storytelling" id="s-home-story" aria-label="Relato principal del home">
+      <div class="story-sticky">
+        <div class="story-stage">
+          <section class="story-panel hero-panel" data-story-panel id="s-hero">
+            <div class="container text-center">
+              <p class="hero-sup">Susurros del aula</p>
+              <h1>
+                Historias que nos encuentran<br />
+                <strong>Las voces que me habitan</strong>
+              </h1>
+              <div class="hero-scroll">
+                <span>Descubre</span>
+                <svg width="16" height="24" viewBox="0 0 16 24" aria-hidden="true">
+                  <path
+                    d="M8 0v20M1 13l7 7 7-7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          </section>
 
-    <!-- ====== HERO ====== -->
-    <section class="hero" id="s-hero">
-      <div class="container text-center">
-        <p class="hero-sup reveal" data-delay="0">Susurros del aula</p>
-        <h1 class="reveal" data-delay="0.05">
-          Historias que nos encuentran<br />
-          <strong>Las voces que me habitan</strong>
-        </h1>
-        <div class="hero-scroll reveal" data-delay="0.15">
-          <span>Descubre</span>
-          <svg width="16" height="24" viewBox="0 0 16 24"><path d="M8 0v20M1 13l7 7 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <section class="story-panel story-panel-citas" data-story-panel id="s-citas">
+            <div class="container">
+              <div class="citas-grid">
+                <blockquote class="cita-card">
+                  <p>"Descubrí que ser educadora no significa tener todas las respuestas, sino desarrollar la capacidad de sostenerse incluso cuando aparece la frustración"</p>
+                </blockquote>
+                <blockquote class="cita-card">
+                  <p>"Hoy entiendo que dudar de una misma no es señal de debilidad, a veces es parte necesaria del proceso de convertirse en una docente más sensible frente al aula"</p>
+                </blockquote>
+                <blockquote class="cita-card">
+                  <p>"Enseñar también confronta nuestras propias emociones, límites y experiencias. Y en ese camino vas definiendo tu quehacer docente"</p>
+                </blockquote>
+                <blockquote class="cita-card">
+                  <p>"Aprendí que mi identidad profesional no se construye desde la perfección, sino desde la capacidad de reflexionar sobre mis experiencias y seguir aprendiendo incluso en medio de la incertidumbre"</p>
+                </blockquote>
+              </div>
+            </div>
+          </section>
+
+          <section class="story-panel story-panel-voces is-interactive" data-story-panel id="s-voces">
+            <div class="container voces-panel">
+              <h2 class="section-title text-center">Voces docentes</h2>
+
+              <div class="voces-carousel">
+                <button class="voces-nav prev" id="voces-prev" type="button" aria-label="Testimonio anterior">
+                  ‹
+                </button>
+
+                <div class="voces-viewport">
+                  <div class="voces-track" id="voces-track">
+                    {voiceItems.map((item, index) => (
+                      <article class="voz-card" aria-hidden={index === 0 ? 'false' : 'true'}>
+                        <h3>{item.title}</h3>
+                        <p>{item.excerpt}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+
+                <button class="voces-nav next" id="voces-next" type="button" aria-label="Siguiente testimonio">
+                  ›
+                </button>
+              </div>
+
+              <div class="voces-dots" id="voces-dots" aria-label="Selecciona un testimonio">
+                {voiceItems.map((_, index) => (
+                  <button
+                    type="button"
+                    class={index === 0 ? 'voces-dot is-active' : 'voces-dot'}
+                    data-slide-to={index}
+                    aria-label={`Ir al testimonio ${index + 1}`}
+                    aria-current={index === 0 ? 'true' : 'false'}
+                  />
+                ))}
+              </div>
+
+              <div class="section-cta">
+                <a href="/voces" class="btn btn-primary btn-lg">Ver más</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="story-panel story-panel-piensas is-interactive" data-story-panel id="s-piensas">
+            <div class="container piensas-inner">
+              <div class="piensas-content">
+                <h2>¿Y QUÉ PIENSAS TÚ?</h2>
+                <p>Porque construir nuestra identidad docente también implica escucharnos, atrévete a compartir tu voz y aquello que el aula dejó en ti.</p>
+                <a href="/contacto" class="btn btn-primary btn-lg">Saber más</a>
+              </div>
+              <div class="piensas-card" aria-hidden="true">
+                <p>¿Qué has descubierto de ti misma/o al enseñar?</p>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </section>
 
-    <!-- ====== CITAS 2x2 ====== -->
-    <section class="section section-alt" id="s-citas">
-      <div class="container">
-        <div class="citas-grid">
-          <blockquote class="cita-card reveal" data-delay="0">
-            <p>"Descubrí que ser educadora no significa tener todas las respuestas, sino desarrollar la capacidad de sostenerse incluso cuando aparece la frustración"</p>
-          </blockquote>
-          <blockquote class="cita-card reveal" data-delay="0.1">
-            <p>"Hoy entiendo que dudar de una misma no es señal de debilidad, a veces es parte necesaria del proceso de convertirse en una docente más sensible frente al aula"</p>
-          </blockquote>
-          <blockquote class="cita-card reveal" data-delay="0.05">
-            <p>"Enseñar también confronta nuestras propias emociones, límites y experiencias. Y en ese camino vas definiendo tu quehacer docente"</p>
-          </blockquote>
-          <blockquote class="cita-card reveal" data-delay="0.15">
-            <p>"Aprendí que mi identidad profesional no se construye desde la perfección, sino desde la capacidad de reflexionar sobre mis experiencias y seguir aprendiendo incluso en medio de la incertidumbre"</p>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== VOCES DOCENTES ====== -->
-    <section class="section" id="s-voces">
-      <div class="container">
-        <h2 class="section-title text-center reveal" data-delay="0">Voces docentes</h2>
-        <div class="voces-grid">
-          <div class="voces-row">
-            <article class="voz-card reveal" data-delay="0">
-              <h3>Las grietas de la vocación...</h3>
-              <p>Durante mi práctica hubo momentos en los que sentí que la imagen que tenía de mí como futura educadora comenzó a derrumbarse...</p>
-            </article>
-            <article class="voz-card reveal" data-delay="0.1">
-              <h3>Sostener sin soltarse a una misma...</h3>
-              <p>La educación no termina al finalizar la jornada, porque las experiencias permanecen emocionalmente...</p>
-            </article>
-          </div>
-          <article class="voz-card center reveal" data-delay="0.2">
-            <h3>Máscaras que se caen...</h3>
-            <p>Entendí que educar implica aceptar que no siempre podremos resolver todo de inmediato...</p>
-          </article>
-        </div>
-        <div class="section-cta reveal" data-delay="0.25">
-          <a href="/voces" class="btn btn-primary btn-lg">Ver más</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== ¿Y QUÉ PIENSAS TÚ? ====== -->
-    <section class="section section-alt" id="s-piensas">
-      <div class="container piensas-inner">
-        <div class="piensas-content">
-          <h2 class="reveal" data-delay="0">¿Y QUÉ PIENSAS TÚ?</h2>
-          <p class="reveal" data-delay="0.1">Porque construir nuestra identidad docente también implica escucharnos, atrévete a compartir tu voz y aquello que el aula dejó en ti.</p>
-          <a href="/contacto" class="btn btn-primary btn-lg reveal" data-delay="0.2">Saber más</a>
-        </div>
-        <div class="piensas-card reveal" data-delay="0.25" aria-hidden="true">
-          <p>¿Qué has descubierto de ti misma/o al enseñar?</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== OBJETIVO GENERAL ====== -->
-    <section class="section" id="s-objetivo">
+    <section class="section section-alt" id="s-objetivo">
       <div class="container objetivo-inner">
-        <h2 class="section-title">OBJETIVO GENERAL GIT</h2>
-        <p>Analizar los procesos de construcción de identidad profesional docente en estudiantes de Pedagogía en Educación Parvularia durante sus prácticas intermedia y final, con perfiles institucionales diversos.</p>
-        <a href="/quienes-somos" class="btn btn-primary btn-lg">Saber más</a>
+        <h2 class="section-title reveal" data-delay="0">OBJETIVO GENERAL GIT</h2>
+        <p class="reveal" data-delay="0.08">
+          Analizar los procesos de construcción de identidad profesional docente en estudiantes de Pedagogía en Educación Parvularia durante sus prácticas intermedia y final, con perfiles institucionales diversos.
+        </p>
+        <a href="/quienes-somos" class="btn btn-primary btn-lg reveal" data-delay="0.16">Saber más</a>
       </div>
     </section>
 
-    <!-- ====== BLOG ====== -->
-    <section class="section section-alt" id="s-blog">
+    <section class="section" id="s-blog">
       <div class="container">
-        <span class="blog-label">Blog</span>
-        <h2 class="section-title">Últimos relatos</h2>
-        <p class="section-subtitle">Historias, investigaciones y guías sobre el desarrollo infantil</p>
+        <span class="blog-label reveal" data-delay="0">Blog</span>
+        <h2 class="section-title reveal" data-delay="0.05">Últimos relatos</h2>
+        <p class="section-subtitle reveal" data-delay="0.1">Historias, investigaciones y guías sobre el desarrollo infantil</p>
         <BlogCarousel posts={posts.slice(0, 4)} />
-        <div class="section-cta">
+        <div class="section-cta reveal" data-delay="0.15">
           <a href="/publicaciones" class="btn btn-outline btn-lg">Ver todos los artículos →</a>
         </div>
       </div>
     </section>
 
-    <!-- ====== CHARLEMOS ====== -->
     <section class="charlemos" id="s-charlemos">
       <div class="container charlemos-inner">
-        <div class="charlemos-text">
+        <div class="charlemos-text reveal" data-delay="0">
           <h2 class="section-title">Charlemos y compartamos también a través de...</h2>
           <div class="charlemos-links">
             <a href="#">
@@ -128,7 +170,7 @@ import { posts } from '../lib/posts';
           </div>
           <a href="/contacto" class="btn btn-primary btn-lg">O contáctanos</a>
         </div>
-        <div class="charlemos-grid">
+        <div class="charlemos-grid reveal" data-delay="0.12">
           <div class="charlemos-img"></div>
           <div class="charlemos-img"></div>
           <div class="charlemos-img"></div>
@@ -138,20 +180,80 @@ import { posts } from '../lib/posts';
         </div>
       </div>
     </section>
-
   </main>
 </BaseLayout>
 
 <script>
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+
   gsap.registerPlugin(ScrollTrigger);
 
   const mm = gsap.matchMedia();
-
-  // Layer 2: Trayrecytoria slow parallax
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const storyRoot = document.getElementById("s-home-story");
+  const storyPanels = storyRoot ? Array.from(storyRoot.querySelectorAll("[data-story-panel]")) : [];
   const tray = document.getElementById("trayrecytoria");
-  if (tray) {
+  const revealItems = gsap.utils.toArray(".reveal");
+
+  const clearStorySequence = () => {
+    ScrollTrigger.getAll().forEach((trigger) => {
+      if (trigger.vars.id === "home-story-sequence") {
+        trigger.kill();
+      }
+    });
+
+    gsap.killTweensOf(storyPanels);
+  };
+
+  const setupStorySequence = () => {
+    if (!storyRoot || !storyPanels.length) return;
+
+    clearStorySequence();
+    storyRoot.style.setProperty("--story-count", String(storyPanels.length));
+
+    if (prefersReducedMotion.matches) {
+      storyRoot.dataset.motion = "reduced";
+      gsap.set(storyPanels, { clearProps: "all" });
+      return;
+    }
+
+    storyRoot.dataset.motion = "active";
+    gsap.set(storyPanels, { autoAlpha: 0, y: 40 });
+    gsap.set(storyPanels[0], { autoAlpha: 1, y: 0 });
+
+    const timeline = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        id: "home-story-sequence",
+        trigger: storyRoot,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    storyPanels.forEach((panel, index) => {
+      if (index > 0) {
+        timeline.to(
+          panel,
+          { autoAlpha: 1, y: 0, duration: 0.32 },
+          index
+        );
+      }
+
+      if (index < storyPanels.length - 1) {
+        timeline.to(
+          panel,
+          { autoAlpha: 0, y: -40, duration: 0.32 },
+          index + 0.68
+        );
+      }
+    });
+  };
+
+  if (tray && !prefersReducedMotion.matches) {
     gsap.to(tray, {
       y: window.innerWidth >= 768 ? () => -(tray.offsetHeight - window.innerHeight) * 0.33 : 0,
       ease: "none",
@@ -164,36 +266,103 @@ import { posts } from '../lib/posts';
     });
   }
 
-  // Layer 3: Scroll reveals
-  mm.add("(min-width: 768px)", () => {
-    gsap.utils.toArray(".reveal").forEach((el) => {
-      const delay = parseFloat(el.dataset.delay) || 0;
-      gsap.from(el, {
-        opacity: 0,
-        y: 50,
-        duration: 0.9,
-        ease: "power3.out",
-        delay,
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+  setupStorySequence();
+  prefersReducedMotion.addEventListener("change", setupStorySequence);
+
+  if (!prefersReducedMotion.matches) {
+    mm.add("(min-width: 768px)", () => {
+      revealItems.forEach((el) => {
+        const delay = parseFloat(el.dataset.delay) || 0;
+        gsap.from(el, {
+          opacity: 0,
+          y: 50,
+          duration: 0.9,
+          ease: "power3.out",
+          delay,
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        });
       });
     });
-  });
 
-  mm.add("(max-width: 767px)", () => {
-    gsap.utils.toArray(".reveal").forEach((el) => {
-      const delay = parseFloat(el.dataset.delay) || 0;
-      gsap.from(el, {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
+    mm.add("(max-width: 767px)", () => {
+      revealItems.forEach((el) => {
+        const delay = parseFloat(el.dataset.delay) || 0;
+        gsap.from(el, {
+          opacity: 0,
+          y: 30,
+          duration: 0.6,
+          ease: "power2.out",
+          delay,
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        });
+      });
+    });
+  }
+
+  const vocesTrack = document.getElementById("voces-track");
+  const vocesPrev = document.getElementById("voces-prev");
+  const vocesNext = document.getElementById("voces-next");
+  const vocesDots = Array.from(document.querySelectorAll("[data-slide-to]"));
+
+  if (vocesTrack) {
+    const slides = Array.from(vocesTrack.children);
+    let currentSlide = 0;
+
+    const updateCarousel = (animate = true) => {
+      const targetSlide = slides[currentSlide];
+      if (!targetSlide) return;
+
+      const duration = animate && !prefersReducedMotion.matches ? 0.45 : 0;
+      const viewport = vocesTrack.parentElement;
+      const maxOffset = Math.max(0, vocesTrack.scrollWidth - (viewport?.clientWidth ?? 0));
+      const nextX = Math.min(targetSlide.offsetLeft, maxOffset);
+
+      gsap.to(vocesTrack, {
+        x: -nextX,
+        duration,
         ease: "power2.out",
-        delay,
-        scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        overwrite: true,
+      });
+
+      slides.forEach((slide, index) => {
+        slide.setAttribute("aria-hidden", String(index !== currentSlide));
+      });
+
+      vocesDots.forEach((dot, index) => {
+        dot.classList.toggle("is-active", index === currentSlide);
+        dot.setAttribute("aria-current", String(index === currentSlide));
+      });
+
+      if (vocesPrev instanceof HTMLButtonElement) {
+        vocesPrev.disabled = currentSlide === 0;
+      }
+
+      if (vocesNext instanceof HTMLButtonElement) {
+        vocesNext.disabled = currentSlide === slides.length - 1;
+      }
+    };
+
+    vocesNext?.addEventListener("click", () => {
+      currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+      updateCarousel();
+    });
+
+    vocesPrev?.addEventListener("click", () => {
+      currentSlide = Math.max(currentSlide - 1, 0);
+      updateCarousel();
+    });
+
+    vocesDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        currentSlide = index;
+        updateCarousel();
       });
     });
-  });
 
-  // Navbar shadow
+    window.addEventListener("resize", () => updateCarousel(false));
+    updateCarousel(false);
+  }
+
   const navbar = document.getElementById("navbar");
   if (navbar) {
     ScrollTrigger.create({
@@ -206,7 +375,6 @@ import { posts } from '../lib/posts';
 </script>
 
 <style>
-  /* === LAYER 1: FIXED BACKGROUND === */
   .parallax-bg {
     position: fixed;
     inset: 0;
@@ -215,7 +383,6 @@ import { posts } from '../lib/posts';
     pointer-events: none;
   }
 
-  /* === LAYER 2: TRAYRECYTORIA === */
   .trayrecytoria {
     position: fixed;
     top: 0;
@@ -227,23 +394,88 @@ import { posts } from '../lib/posts';
     pointer-events: none;
     opacity: 0.15;
   }
+
   .tray-svg {
     width: 100%;
     height: 5130px;
     display: block;
     will-change: transform;
   }
+
   @media (max-width: 1400px) {
-    .trayrecytoria { display: none; }
+    .trayrecytoria {
+      display: none;
+    }
   }
 
-  /* === LAYER 3: MAIN CONTENT === */
   .main-content {
     position: relative;
     z-index: 1;
   }
 
-  /* === SECTION TITLE === */
+  .storytelling {
+    --story-count: 4;
+    position: relative;
+    min-height: calc(var(--story-count) * 100svh);
+  }
+
+  .story-sticky {
+    position: sticky;
+    top: var(--nav-height);
+    min-height: calc(100svh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    padding: var(--gap-lg) 0;
+  }
+
+  .story-stage {
+    position: relative;
+    width: 100%;
+    min-height: min(74svh, 780px);
+  }
+
+  .story-panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-items: center;
+    visibility: hidden;
+  }
+
+  .story-panel.is-interactive {
+    pointer-events: auto;
+  }
+
+  .story-panel > .container {
+    width: 100%;
+  }
+
+  .storytelling[data-motion="reduced"] {
+    min-height: auto;
+  }
+
+  .storytelling[data-motion="reduced"] .story-sticky {
+    position: relative;
+    top: auto;
+    min-height: auto;
+    padding: var(--gap-xl) 0;
+  }
+
+  .storytelling[data-motion="reduced"] .story-stage {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+  }
+
+  .storytelling[data-motion="reduced"] .story-panel {
+    position: relative;
+    inset: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
   .section-title {
     font-family: var(--font-heading);
     font-size: var(--text-4xl);
@@ -251,6 +483,7 @@ import { posts } from '../lib/posts';
     margin: 0;
     color: var(--color-primary);
   }
+
   .section-subtitle {
     max-width: 600px;
     margin: 0 auto var(--gap-lg);
@@ -258,7 +491,10 @@ import { posts } from '../lib/posts';
     color: var(--color-text-secondary);
   }
 
-  /* === HERO === */
+  .hero-panel {
+    visibility: visible;
+  }
+
   .hero {
     padding: 180px 0 var(--gap-xl);
     min-height: 617px;
@@ -266,6 +502,7 @@ import { posts } from '../lib/posts';
     align-items: center;
     justify-content: center;
   }
+
   .hero-sup {
     font-family: var(--font-heading);
     font-size: var(--text-5xl);
@@ -274,6 +511,7 @@ import { posts } from '../lib/posts';
     font-weight: 700;
     color: var(--color-text);
   }
+
   .hero h1 {
     font-size: var(--text-2xl);
     font-weight: 400;
@@ -281,10 +519,12 @@ import { posts } from '../lib/posts';
     line-height: 1.3;
     color: var(--color-text-secondary);
   }
+
   .hero h1 strong {
     font-weight: 600;
     color: var(--color-text);
   }
+
   .hero-scroll {
     display: flex;
     flex-direction: column;
@@ -294,15 +534,21 @@ import { posts } from '../lib/posts';
     font-size: var(--text-sm);
     margin-top: var(--gap-xl);
   }
+
   .hero-scroll svg {
     animation: bounce 2s infinite;
   }
+
   @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(6px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
+    }
   }
 
-  /* === CITAS 2x2 === */
   .citas-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -310,6 +556,7 @@ import { posts } from '../lib/posts';
     max-width: 1167px;
     margin: 0 auto;
   }
+
   .cita-card {
     margin: 0;
     padding: 24px;
@@ -318,10 +565,12 @@ import { posts } from '../lib/posts';
     border: 1px solid var(--color-border);
     transition: var(--transition);
   }
+
   .cita-card:hover {
     box-shadow: var(--shadow-md);
     border-color: var(--color-primary-200);
   }
+
   .cita-card p {
     margin: 0;
     font-size: var(--text-lg);
@@ -329,26 +578,40 @@ import { posts } from '../lib/posts';
     color: var(--color-text);
   }
 
-  /* === VOCES DOCENTES === */
-  .voces-grid {
+  .voces-panel {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--gap-lg);
-    margin-top: var(--gap-lg);
   }
-  .voces-row {
+
+  .voces-carousel {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--gap-md);
+    align-items: center;
+  }
+
+  .voces-viewport {
+    overflow: hidden;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .voces-track {
     display: flex;
     gap: var(--gap-lg);
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    will-change: transform;
   }
+
   .voz-card {
     background: var(--color-bg);
     padding: var(--gap-lg);
-    width: 480px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 640px;
+    flex: 0 0 100%;
     text-align: left;
     display: flex;
     flex-direction: column;
@@ -358,37 +621,85 @@ import { posts } from '../lib/posts';
     box-shadow: var(--shadow);
     transition: var(--transition);
   }
+
   .voz-card:hover {
     box-shadow: var(--shadow-lg);
     border-color: var(--color-primary-200);
   }
+
   .voz-card h3 {
     margin: 0;
     font-size: var(--text-xl);
     color: var(--color-primary);
     font-weight: 600;
   }
+
   .voz-card p {
     margin: 0;
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--color-text-secondary);
   }
-  .voz-card.center {
-    width: 540px;
+
+  .voces-nav {
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    box-shadow: var(--shadow);
+    color: var(--color-primary);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
   }
+
+  .voces-nav:hover:not(:disabled) {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    border-color: var(--color-primary);
+  }
+
+  .voces-nav:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .voces-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-sm);
+  }
+
+  .voces-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: var(--color-border-default);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .voces-dot.is-active {
+    width: 28px;
+    background: var(--color-primary);
+  }
+
   .section-cta {
     text-align: center;
     margin-top: var(--gap-lg);
   }
 
-  /* === ¿Y QUÉ PIENSAS TÚ? === */
   .piensas-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--gap-xl);
   }
+
   .piensas-content {
     display: flex;
     flex-direction: column;
@@ -397,12 +708,14 @@ import { posts } from '../lib/posts';
     max-width: 800px;
     text-align: center;
   }
+
   .piensas-content h2 {
     font-size: var(--text-4xl);
     font-weight: 700;
     margin: 0;
     color: var(--color-primary);
   }
+
   .piensas-content p {
     max-width: 600px;
     font-size: var(--text-lg);
@@ -410,6 +723,7 @@ import { posts } from '../lib/posts';
     margin: 0;
     color: var(--color-text-secondary);
   }
+
   .piensas-card {
     background: var(--color-bg);
     padding: var(--gap-lg);
@@ -423,6 +737,7 @@ import { posts } from '../lib/posts';
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
   }
+
   .piensas-card p {
     font-size: var(--text-2xl);
     font-weight: 600;
@@ -432,7 +747,6 @@ import { posts } from '../lib/posts';
     margin: 0;
   }
 
-  /* === OBJETIVO GENERAL === */
   .objetivo-inner {
     display: flex;
     flex-direction: column;
@@ -440,6 +754,7 @@ import { posts } from '../lib/posts';
     gap: var(--gap-lg);
     text-align: right;
   }
+
   .objetivo-inner p {
     max-width: 600px;
     font-size: var(--text-lg);
@@ -448,7 +763,6 @@ import { posts } from '../lib/posts';
     color: var(--color-text-secondary);
   }
 
-  /* === BLOG === */
   .blog-label {
     display: block;
     font-family: var(--font-heading);
@@ -460,16 +774,17 @@ import { posts } from '../lib/posts';
     margin-bottom: var(--gap-sm);
   }
 
-  /* === CHARLEMOS === */
   .charlemos {
     background: var(--color-primary);
     padding: var(--gap-xl) 0;
   }
+
   .charlemos-inner {
     display: flex;
     gap: var(--gap-xl);
     align-items: center;
   }
+
   .charlemos-text {
     display: flex;
     flex-direction: column;
@@ -477,17 +792,20 @@ import { posts } from '../lib/posts';
     align-items: flex-start;
     flex: 1;
   }
+
   .charlemos .section-title {
     color: var(--color-text-inverse);
     text-align: left;
     max-width: 700px;
     margin: 0;
   }
+
   .charlemos-links {
     display: flex;
     flex-direction: column;
     gap: var(--gap-sm);
   }
+
   .charlemos-links a {
     display: flex;
     align-items: center;
@@ -497,14 +815,24 @@ import { posts } from '../lib/posts';
     font-size: var(--text-lg);
     font-weight: 500;
   }
-  .charlemos-links a:hover { opacity: 0.8; color: var(--color-text-inverse); }
-  .charlemos-links img { width: 24px; height: 24px; }
+
+  .charlemos-links a:hover {
+    opacity: 0.8;
+    color: var(--color-text-inverse);
+  }
+
+  .charlemos-links img {
+    width: 24px;
+    height: 24px;
+  }
+
   .charlemos-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--gap-lg);
     flex-shrink: 0;
   }
+
   .charlemos-img {
     width: 180px;
     height: 180px;
@@ -513,34 +841,118 @@ import { posts } from '../lib/posts';
     opacity: 0.4;
   }
 
-  /* UTILITIES */
-  .text-center { text-align: center; }
+  .text-center {
+    text-align: center;
+  }
+
   .btn-lg {
     padding: 16px 48px;
     font-size: var(--text-lg);
   }
 
-  /* === RESPONSIVE === */
   @media (max-width: 1024px) {
-    .charlemos-inner { flex-direction: column; text-align: center; }
-    .charlemos-text { align-items: center; }
-    .charlemos .section-title { text-align: center; }
-    .objetivo-inner { align-items: center; text-align: center; }
+    .charlemos-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .charlemos-text {
+      align-items: center;
+    }
+
+    .charlemos .section-title {
+      text-align: center;
+    }
+
+    .objetivo-inner {
+      align-items: center;
+      text-align: center;
+    }
   }
+
   @media (max-width: 768px) {
-    .hero { padding-top: 120px; }
-    .hero-sup { font-size: var(--text-3xl); }
-    .hero h1 { font-size: var(--text-xl); }
-    .citas-grid { grid-template-columns: 1fr; gap: var(--gap-md); }
-    .voz-card { width: 100%; }
-    .voz-card.center { width: 100%; }
-    .voces-row { flex-direction: column; align-items: center; }
-    .charlemos-grid { grid-template-columns: repeat(2, 1fr); }
-    .charlemos-img { width: 100%; height: auto; aspect-ratio: 1; }
-    .piensas-card p { font-size: var(--text-xl); }
+    .storytelling {
+      min-height: calc(var(--story-count) * 92svh);
+    }
+
+    .story-sticky {
+      min-height: calc(100svh - var(--nav-height));
+      padding: var(--gap-md) 0;
+    }
+
+    .story-stage {
+      min-height: min(82svh, 760px);
+    }
+
+    .hero-sup {
+      font-size: var(--text-3xl);
+    }
+
+    .hero h1 {
+      font-size: var(--text-xl);
+    }
+
+    .citas-grid {
+      grid-template-columns: 1fr;
+      gap: var(--gap-md);
+    }
+
+    .voces-carousel {
+      grid-template-columns: 1fr;
+      gap: var(--gap-md);
+    }
+
+    .voces-nav {
+      display: none;
+    }
+
+    .voces-viewport {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .voces-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .voces-track {
+      gap: var(--gap-md);
+    }
+
+    .voz-card {
+      scroll-snap-align: center;
+    }
+
+    .charlemos-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charlemos-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .piensas-card p {
+      font-size: var(--text-xl);
+    }
   }
+
   @media (max-width: 480px) {
-    .charlemos-grid { grid-template-columns: 1fr; }
-    .charlemos-img { max-width: 180px; margin: 0 auto; }
+    .charlemos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .charlemos-img {
+      max-width: 180px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll svg {
+      animation: none;
+    }
   }
 </style>
